@@ -1,6 +1,7 @@
 # Установка AmneziaWG и других нужных утилит на VDS-сервере
 
 Для начала необходимо узнать версию системы и ядра.
+
 Для этого в консоли нужно ввести команду hostnamectl: 
 ```
 root@user:~# hostnamectl
@@ -18,6 +19,7 @@ cd ~
 ```
 
 Подключаем к системе полный список всех доступных репозиторив с исходниками системы (Ubuntu/Debian).
+
 Для этого в файл /etc/apt/sources.list разблокируем доп. репозитории с исходными кодами:
 ```
 cp -f /etc/apt/sources.list /etc/apt/sources.list.backup
@@ -40,6 +42,7 @@ reboot
 ```
 
 Перед установкой можулей AWG убедитесь, что на диске [b]свободно как минимум 1,5GB пространства.[/b]
+
 Для этого выполните команду: `df -h`
 
 После перезагрузки не забываем войти под рутом (если ещё нет):
@@ -48,6 +51,7 @@ sudo su
 ```
 
 После обновления системы можно приступать к установке модулей AmneziaWG.
+
 Создаём новую директорию и переходим в неё:
 ```
 mkdir -p ~/awg
@@ -67,7 +71,7 @@ wireguard-tools v1.0.20210914 - https://git.zx2c4.com/wireguard-tools/
 ```
 (разрабы AWG забыли в исходниках свою версию проставить и названия изменить)
 
-Проверяем наличие в системе всех небходимых драйверов:
+Проверяем наличие в системе всех необходимых драйверов:
 ```
 root@user:~/awg# lsmod | grep amnezia
 amneziawg              98304  0
@@ -89,6 +93,7 @@ vermagic:       5.15.0-118-generic SMP mod_unload modversions
 ```
 
 Теперь приступим к установке доп. утилит.
+
 Устанавливаем питон и т.п.:
 ```
 apt install curl wget python3 python3-pip 
@@ -114,7 +119,9 @@ wget -O awgcfg.py https://gist.githubusercontent.com/remittor/8c3d9ff293b2ba4b13
 ```
 
 Заранее выбираем номер UDP-порта, который будет прослушивать AWG. Например: **49666**
+
 Так же выбираем подсеть. Например: **10.9.9.1/24**
+
 Генерируем основной конфиг AWG (значения ключей `i` и `p` поменяйте на свои):
 ```
 root@user:~/awg# python3 awgcfg.py --make -s /etc/amnezia/amneziawg/awg0.conf -i 10.9.9.1/24 -p 49666 
@@ -244,6 +251,7 @@ awg show
 Скачайте с сервера файл `~/awg/my_mother.conf` и перешлите его на целевое Android-устройство.
 
 Установите на Android-устройстве приложение AmneziaWG и добавьте новый интерфейс через импорт файла `my_mother.conf`
+
 Примечание: за место файла `my_mother.conf` можно использовать файл `my_mother.png` (это QR-код).
 
 Активируйте только что добавленный интерфейс и проверьте в браузере ваш внешний IP-адрес (сервис 2ip.ru). 
@@ -276,6 +284,7 @@ luci-proto-amneziawg.ipk
 ```
 
 Откройте в браузере панель управления вашим OpenWRT-роутером и залогиньтесь.
+
 Перейдите на вкладку `System/Software` и нажмите на `"Update lists..."`. Дождитесь обновления списка пакетов.
 
 На той же вкладке `System/Software` нажмите на `"Upload Package..."` и последовательно установите все 4 ранее скаченные IPK-файла.
@@ -284,66 +293,78 @@ luci-proto-amneziawg.ipk
 
 После входа в LuCI должен появится новый раздел `Status/AmneziaWG` (либо `VPN/AmneziaWG`).
 
-Переходим в раздел `Network/Interfaces` и нажимаем кнопку `"Add new interface..."`
+## Переходим в раздел `Network/Interfaces` и нажимаем кнопку `"Add new interface..."`
+
 В появившемся окне указываем название `AWG` и тип `AmneziaWG VPN`. После нажатия кнопки `"Create Interface"` появится окно `"Interfaces/AWG"`.
 
-В окне `"Interfaces/AWG"` перейдите на закладку `"General Settings"`.
-Значение "Protocol" = "AmneziaWG VPN" 
-Значение "Bring up on boot" = enabled
-Значение "Private Key" возьмите из файла `my_router.conf` (параметр "Interfaces/PrivateKey").
-Значение "Public Key" возьмите из файла `my_router.conf` (параметр "Interfaces/_PublicKey").
-Значение "Listen Port" не указывайте (пусть порт на клиенте будет случайным).
-Значение "IP-Addresses" возьмите из файла `my_router.conf` (параметр "Interfaces/Address") вместе с маской.
-Значение "No Host Routes" = enabled (это заставит AWG не создавать маршруты, так как для этого мы будем использовать RuAntiBlock).
+### В окне `"Interfaces/AWG"` перейдите на закладку `"General Settings"`.
 
-Переходим на вкладку `"Advanced Settings"`.
-Значение "MTU" = 1420
-Значение "Use default gateway" = enabled
-Значение "Use custom DNS servers" = "8.8.8.8" (будем работать в обход провайдерского DNS).
+* Значение "Protocol" = "AmneziaWG VPN" 
+* Значение "Bring up on boot" = enabled
+* Значение "Private Key" возьмите из файла `my_router.conf` (параметр "Interfaces/PrivateKey").
+* Значение "Public Key" возьмите из файла `my_router.conf` (параметр "Interfaces/_PublicKey").
+* Значение "Listen Port" не указывайте (пусть порт на клиенте будет случайным).
+* Значение "IP-Addresses" возьмите из файла `my_router.conf` (параметр "Interfaces/Address") вместе с маской.
+* Значение "No Host Routes" = enabled (это заставит AWG не создавать маршруты, так как для этого мы будем использовать RuAntiBlock).
 
-Переходим на вкладку `"AmneziaWG Settings"`.
-Значение "Jc" возьмите из файла `my_router.conf` (параметр "Interfaces/Jc").
-Значение "Jmin" возьмите из файла `my_router.conf` (параметр "Interfaces/Jmin").
-Значение "Jmax" возьмите из файла `my_router.conf` (параметр "Interfaces/Jmax").
-Значение "S1" возьмите из файла `my_router.conf` (параметр "Interfaces/S1").
-Значение "S2" возьмите из файла `my_router.conf` (параметр "Interfaces/S2").
-Значение "H1" возьмите из файла `my_router.conf` (параметр "Interfaces/H1").
-Значение "H2" возьмите из файла `my_router.conf` (параметр "Interfaces/H2").
-Значение "H3" возьмите из файла `my_router.conf` (параметр "Interfaces/H3").
-Значение "H4" возьмите из файла `my_router.conf` (параметр "Interfaces/H4").
+### Переходим на вкладку `"Advanced Settings"`.
 
-Переходим на вкладку `"Peer"`, нажимаем кнопку `"Add Peer"` и в появившемся окне `"Interfaces/AWG/Peers"` указываем:
-Значение "Peer disabled" = not active
-Значение "Description" = "my_router" (можете любое название указать).
-Значение "Peer disabled" = not active
-Значение "Public Key" возьмите из файла `my_router.conf` (параметр "Peer/PublicKey").
-Значение "Private Key" не указывайте ничего.
-Значение "Preshared Key" не указывайте ничего.
-Значение "Allowed IPs" = "0.0.0.0/0"
-Значение "Route Allowed IPs" = not active
-Значение "Endpoint Host" возьмите из файла `my_router.conf` (параметр "Peer/Endpoint") только IP-адрес.
-Значение "Endpoint Port" возьмите из файла `my_router.conf` (параметр "Peer/Endpoint") только номер порта.
-Значение "Persistent Keep Alive" = 60 (можете указать иное значение).
+* Значение "MTU" = 1420
+* Значение "Use default gateway" = enabled
+* Значение "Use custom DNS servers" = "8.8.8.8" (будем работать в обход провайдерского DNS).
+
+### Переходим на вкладку `"AmneziaWG Settings"`.
+
+* Значение "Jc" возьмите из файла `my_router.conf` (параметр "Interfaces/Jc").
+* Значение "Jmin" возьмите из файла `my_router.conf` (параметр "Interfaces/Jmin").
+* Значение "Jmax" возьмите из файла `my_router.conf` (параметр "Interfaces/Jmax").
+* Значение "S1" возьмите из файла `my_router.conf` (параметр "Interfaces/S1").
+* Значение "S2" возьмите из файла `my_router.conf` (параметр "Interfaces/S2").
+* Значение "H1" возьмите из файла `my_router.conf` (параметр "Interfaces/H1").
+* Значение "H2" возьмите из файла `my_router.conf` (параметр "Interfaces/H2").
+* Значение "H3" возьмите из файла `my_router.conf` (параметр "Interfaces/H3").
+* Значение "H4" возьмите из файла `my_router.conf` (параметр "Interfaces/H4").
+
+### Переходим на вкладку `"Peer"`, нажимаем кнопку `"Add Peer"` и в появившемся окне `"Interfaces/AWG/Peers"` указываем:
+
+* Значение "Peer disabled" = not active
+* Значение "Description" = "my_router" (можете любое название указать).
+* Значение "Peer disabled" = not active
+* Значение "Public Key" возьмите из файла `my_router.conf` (параметр "Peer/PublicKey").
+* Значение "Private Key" не указывайте ничего.
+* Значение "Preshared Key" не указывайте ничего.
+* Значение "Allowed IPs" = "0.0.0.0/0"
+* Значение "Route Allowed IPs" = not active
+* Значение "Endpoint Host" возьмите из файла `my_router.conf` (параметр "Peer/Endpoint") только IP-адрес.
+* Значение "Endpoint Port" возьмите из файла `my_router.conf` (параметр "Peer/Endpoint") только номер порта.
+* Значение "Persistent Keep Alive" = 60 (можете указать иное значение).
 
 После нажатия кнопки "Save" в списке Peers появится новая строка с именем, которое было указано в поле "Description".
+
 Далее снова нажимайте "Save", что бы интерфейс `AWG` создался.
 
-В текущем окне `"Network/Interfaces"` нажмите кнопку "Save & Apply", что бы ваши настройки сохранились и применились.
+## В текущем окне `"Network/Interfaces"` нажмите кнопку "Save & Apply", что бы ваши настройки сохранились и применились.
 
 Теперь нужно перейти на вкладку `"Network/Firewall/General Settings"` и нажать кнопку "Add" (в разделе Zones).
-В появившемся окне `"Firewall - Zone settings"` нужно заполнить поля на вкладке "General Settings":
-Значение "Name"    = "awg"
-Значение "Input"   = "reject"
-Значение "Output"  = "accept"
-Значение "Forward" = "reject"
-Значение "Masquerading" = enabled
-Значение "MSS clamping" = enabled
-Значение "Covered networks" = "AWG"
-Значение "Allow forward to destination zones" = пусто
-Значение "Allow forward from source zones" = "lan"
+
+### В появившемся окне `"Firewall - Zone settings"` нужно заполнить поля на вкладке "General Settings":
+
+* Значение "Name"    = "awg"
+* Значение "Input"   = "reject"
+* Значение "Output"  = "accept"
+* Значение "Forward" = "reject"
+* Значение "Masquerading" = enabled
+* Значение "MSS clamping" = enabled
+* Значение "Covered networks" = "AWG"
+* Значение "Allow forward to destination zones" = пусто
+* Значение "Allow forward from source zones" = "lan"
+
 Нажимаем кнопку "Save".
+
 В окне `"Network/Firewall"` нажимаем кнопку "Save & Apply", что бы ваши настройки сохранились и применились.
+
 Теперь в разделе `Zones` можно наблюдать новые правила для трафика.
 
-После этого можно приступать к настройке `RuAntiBlock`
+
+**После этого можно приступать к настройке `RuAntiBlock`**
 
