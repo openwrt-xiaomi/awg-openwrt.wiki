@@ -355,7 +355,7 @@ luci-proto-amneziawg.ipk
 В текущем окне `"Network/Interfaces"` нажмите кнопку "Save & Apply", что бы ваши настройки сохранились и применились.
 
 
-Теперь нужно перейти на вкладку `"Network/Firewall/General Settings"` и нажать кнопку "Add" (в разделе `Zones`).
+## Теперь нужно перейти на вкладку `"Network/Firewall/General Settings"` и нажать кнопку "Add" (в разделе `Zones`).
 
 ### В появившемся окне `"Firewall - Zone settings"` нужно заполнить поля на вкладке "General Settings":
 
