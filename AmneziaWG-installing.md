@@ -1,3 +1,4 @@
+
 # Установка AmneziaWG и других нужных утилит на VDS-сервере
 
 Для начала необходимо узнать версию системы и ядра.
@@ -327,7 +328,10 @@ luci-proto-amneziawg.ipk
 * Значение "H3" возьмите из файла `my_router.conf` (параметр "Interfaces/H3").
 * Значение "H4" возьмите из файла `my_router.conf` (параметр "Interfaces/H4").
 
-### Переходим на вкладку `"Peer"`, нажимаем кнопку `"Add Peer"` и в появившемся окне `"Interfaces/AWG/Peers"` указываем:
+
+Переходим на вкладку `"Peer"` и нажимаем кнопку `"Add Peer"`, что бы появилось окно `"Interfaces/AWG/Peers"`.
+
+### В появившемся окне `"Interfaces/AWG/Peers"` указываем:
 
 * Значение "Peer disabled" = not active
 * Значение "Description" = "my_router" (можете любое название указать).
