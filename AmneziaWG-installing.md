@@ -232,12 +232,12 @@ root@user:~/awg# systemctl status awg-quick@awg0.service
    Main PID: 12734 (code=exited, status=0/SUCCESS)
         CPU: 200ms
 
-Aug 11 11:42:39 user systemd&#91;1&#93;: Starting WireGuard via wg-quick(8) for awg0...
-Aug 11 11:42:39 user awg-quick&#91;12734&#93;: &#91;#&#93; ip link add awg0 type amneziawg
-Aug 11 11:42:39 user awg-quick&#91;12734&#93;: &#91;#&#93; awg setconf awg0 /dev/fd/63
-Aug 11 11:42:39 user awg-quick&#91;12734&#93;: &#91;#&#93; ip -4 address add 10.9.9.1/24 dev awg0
-Aug 11 11:42:40 user awg-quick&#91;12734&#93;: &#91;#&#93; ip link set mtu 1420 up dev awg0
-Aug 11 11:42:40 user awg-quick&#91;12734&#93;: &#91;#&#93; iptables -A INPUT -p udp --dport 49666 -m conntrack --ctstate NEW -j ACCEPT --wait 10 --wait-interval 50; iptabl>
+Aug 11 11:42:39 user systemd[1]: Starting WireGuard via wg-quick(8) for awg0...
+Aug 11 11:42:39 user awg-quick[12734]: [#] ip link add awg0 type amneziawg
+Aug 11 11:42:39 user awg-quick[12734]: [#] awg setconf awg0 /dev/fd/63
+Aug 11 11:42:39 user awg-quick[12734]: [#] ip -4 address add 10.9.9.1/24 dev awg0
+Aug 11 11:42:40 user awg-quick[12734]: [#] ip link set mtu 1420 up dev awg0
+Aug 11 11:42:40 user awg-quick[12734]: [#] iptables -A INPUT -p udp --dport 49666 -m conntrack --ctstate NEW -j ACCEPT --wait 10 --wait-interval 50; iptabl>
 ```
 
 Ещё раз проверяем статус AWG:
@@ -309,7 +309,9 @@ luci-proto-amneziawg.ipk
 * Значение "Public Key" возьмите из файла `my_router.conf` (параметр "Interfaces/_PublicKey").
 * Значение "Listen Port" не указывайте (пусть порт на клиенте будет случайным).
 * Значение "IP-Addresses" возьмите из файла `my_router.conf` (параметр "Interfaces/Address") вместе с маской.
-* Значение "No Host Routes" = enabled (это заставит AWG не создавать маршруты, так как для этого мы будем использовать RuAntiBlock).
+* Значение "No Host Routes" = `not active` **(это заставит абсолютно весь трафик идти через туннель AWG)**
+
+**Примечание:** Если вы планируете использовать частичное перенаправление трафика (например при помощи RuAntiBlock), то значение параметра `""No Host Routes""` должно быть `enabled` (это заставит AWG не создавать маршруты для перенаправления трафика).
 
 ### Переходим на вкладку `"Advanced Settings"`.
 
