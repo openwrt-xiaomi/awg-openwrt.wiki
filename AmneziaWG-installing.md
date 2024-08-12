@@ -172,11 +172,11 @@ root@user:~/awg# find . -name '*.conf'
 Поднимаем туннельный интерфейс AWG:
 ```
 root@user:~/awg# awg-quick up awg0
-&#91;#&#93; ip link add awg0 type amneziawg
-&#91;#&#93; awg setconf awg0 /dev/fd/63
-&#91;#&#93; ip -4 address add 10.9.9.1/24 dev awg0
-&#91;#&#93; ip link set mtu 1420 up dev awg0
-&#91;#&#93; iptables -A INPUT -p udp --dport 49666 -m conntrack --ctstate NEW -j ACCEPT --wait 10 --wait-interval 50; iptables -A FORWARD -i ens3 -o awg0 -j ACCEPT --wait 10 --wait-interval 50; iptables -A FORWARD -i awg0 -j ACCEPT --wait 10 --wait-interval 50; iptables -t nat -A POSTROUTING -o ens3 -j MASQUERADE --wait 10 --wait-interval 50; ip6tables -A FORWARD -i awg0 -j ACCEPT --wait 10 --wait-interval 50; ip6tables -t nat -A POSTROUTING -o ens3 -j MASQUERADE --wait 10 --wait-interval 50
+[#] ip link add awg0 type amneziawg
+[#] awg setconf awg0 /dev/fd/63
+[#] ip -4 address add 10.9.9.1/24 dev awg0
+[#] ip link set mtu 1420 up dev awg0
+[#] iptables -A INPUT -p udp --dport 49666 -m conntrack --ctstate NEW -j ACCEPT --wait 10 --wait-interval 50; iptables -A FORWARD -i ens3 -o awg0 -j ACCEPT --wait 10 --wait-interval 50; iptables -A FORWARD -i awg0 -j ACCEPT --wait 10 --wait-interval 50; iptables -t nat -A POSTROUTING -o ens3 -j MASQUERADE --wait 10 --wait-interval 50; ip6tables -A FORWARD -i awg0 -j ACCEPT --wait 10 --wait-interval 50; ip6tables -t nat -A POSTROUTING -o ens3 -j MASQUERADE --wait 10 --wait-interval 50
 ```
 
 Проверяем созданный основной AWG-конфиг:
