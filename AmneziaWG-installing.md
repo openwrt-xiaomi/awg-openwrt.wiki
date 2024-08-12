@@ -118,6 +118,7 @@ mkdir -p ~/awg
 cd ~/awg
 wget -O awgcfg.py https://gist.githubusercontent.com/remittor/8c3d9ff293b2ba4b13c367cc1a69f9eb/raw/awgcfg.py
 ```
+Примечание: исходники этой утилиты находятся тут: https://gist.github.com/remittor/8c3d9ff293b2ba4b13c367cc1a69f9eb
 
 Заранее выбираем номер UDP-порта, который будет прослушивать AWG. Например: **49666**
 
@@ -219,7 +220,7 @@ systemctl enable --now awg-quick@awg0
 systemctl restart awg-quick@awg0.service
 ```
 
-Проверяем статус созданного сервиса "awg-quick@awg0.service":
+Проверяем статус созданного сервиса `awg-quick@awg0.service`:
 ```
 root@user:~/awg# systemctl status awg-quick@awg0.service
 ● awg-quick@awg0.service - WireGuard via wg-quick(8) for awg0
