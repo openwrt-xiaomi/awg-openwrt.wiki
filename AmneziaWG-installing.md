@@ -27,7 +27,7 @@ cp -f /etc/apt/sources.list /etc/apt/sources.list.backup
 sed "s/# deb-src/deb-src/" /etc/apt/sources.list.backup > /etc/apt/sources.list
 ```
 
-Обновлем систему:
+Обновляем систему:
 ```
 apt update -y && apt upgrade -y
 ```
@@ -42,7 +42,7 @@ echo "net.ipv4.ip_forward = 1" > /etc/sysctl.d/00-amnezia.conf
 reboot
 ```
 
-Перед установкой можулей AWG убедитесь, что на диске [b]свободно как минимум 1,5GB пространства.[/b]
+Перед установкой модулей AWG убедитесь, что на диске **свободно как минимум 1,5GB пространства.**
 
 Для этого выполните команду: `df -h`
 
