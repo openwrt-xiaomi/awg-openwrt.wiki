@@ -297,29 +297,33 @@ luci-proto-amneziawg.ipk
 
 После входа в LuCI должен появится новый раздел `Status/AmneziaWG` (либо `VPN/AmneziaWG`).
 
-## Переходим в раздел `Network/Interfaces` и нажимаем кнопку `"Add new interface..."`
+## `Network/Interfaces`
+Переходим в раздел `Network/Interfaces` и нажимаем кнопку `Add new interface...`
 
-В появившемся окне указываем название `AWG` и тип `AmneziaWG VPN`. После нажатия кнопки `"Create Interface"` появится окно `"Interfaces/AWG"`.
+В появившемся окне указываем название `AWG` и тип `AmneziaWG VPN`. После нажатия кнопки `Create Interface` появится окно `Interfaces/AWG`.
 
-### В окне `"Interfaces/AWG"` перейдите на закладку `"General Settings"`.
+### `Interfaces/AWG/General Settings`
+В окне `Interfaces/AWG` перейдите на закладку `General Settings`.
 
 * Значение "Protocol" = "AmneziaWG VPN" 
-* Значение "Bring up on boot" = enabled
+* Значение "Bring up on boot" = `enabled`
 * Значение "Private Key" возьмите из файла `my_router.conf` (параметр "Interfaces/PrivateKey").
 * Значение "Public Key" возьмите из файла `my_router.conf` (параметр "Interfaces/_PublicKey").
 * Значение "Listen Port" не указывайте (пусть порт на клиенте будет случайным).
 * Значение "IP-Addresses" возьмите из файла `my_router.conf` (параметр "Interfaces/Address") вместе с маской.
 * Значение "No Host Routes" = `not active` **(это заставит абсолютно весь трафик идти через туннель AWG)**
 
-**Примечание:** Если вы планируете использовать частичное перенаправление трафика (например при помощи RuAntiBlock), то значение параметра `""No Host Routes""` должно быть `enabled` (это заставит AWG не создавать маршруты для перенаправления трафика).
+**Примечание:** Если вы планируете использовать частичное перенаправление трафика (например при помощи `RuAntiBlock`), то значение параметра `No Host Routes` должно быть `enabled` (это заставит AWG не создавать маршруты для перенаправления трафика).
 
-### Переходим на вкладку `"Advanced Settings"`.
+### `Interfaces/AWG/Advanced Settings`
+Переходим на вкладку `Advanced Settings`.
 
 * Значение "MTU" = 1420
-* Значение "Use default gateway" = enabled
+* Значение "Use default gateway" = `enabled`
 * Значение "Use custom DNS servers" = "8.8.8.8" (будем работать в обход провайдерского DNS).
 
-### Переходим на вкладку `"AmneziaWG Settings"`.
+### `Interfaces/AWG/AmneziaWG Settings`
+Переходим на вкладку `AmneziaWG Settings`.
 
 * Значение "Jc" возьмите из файла `my_router.conf` (параметр "Interfaces/Jc").
 * Значение "Jmin" возьмите из файла `my_router.conf` (параметр "Interfaces/Jmin").
@@ -331,19 +335,19 @@ luci-proto-amneziawg.ipk
 * Значение "H3" возьмите из файла `my_router.conf` (параметр "Interfaces/H3").
 * Значение "H4" возьмите из файла `my_router.conf` (параметр "Interfaces/H4").
 
+### `Interfaces/AWG/Peers`
+Переходим на вкладку `Peer` и нажимаем кнопку `Add Peer`, что бы появилось окно `Interfaces/AWG/Peers`.
 
-Переходим на вкладку `"Peer"` и нажимаем кнопку `"Add Peer"`, что бы появилось окно `"Interfaces/AWG/Peers"`.
-
-### В появившемся окне `"Interfaces/AWG/Peers"` указываем:
+В появившемся окне `Interfaces/AWG/Peers` указываем:
 
 * Значение "Peer disabled" = not active
 * Значение "Description" = "my_router" (можете любое название указать).
-* Значение "Peer disabled" = not active
+* Значение "Peer disabled" = `not active`
 * Значение "Public Key" возьмите из файла `my_router.conf` (параметр "Peer/PublicKey").
 * Значение "Private Key" не указывайте ничего.
 * Значение "Preshared Key" не указывайте ничего.
 * Значение "Allowed IPs" = "0.0.0.0/0"
-* Значение "Route Allowed IPs" = not active
+* Значение "Route Allowed IPs" = `not active`
 * Значение "Endpoint Host" возьмите из файла `my_router.conf` (параметр "Peer/Endpoint") только IP-адрес.
 * Значение "Endpoint Port" возьмите из файла `my_router.conf` (параметр "Peer/Endpoint") только номер порта.
 * Значение "Persistent Keep Alive" = 60 (можете указать иное значение).
@@ -352,12 +356,14 @@ luci-proto-amneziawg.ipk
 
 Далее снова нажимайте "Save", что бы интерфейс `AWG` создался.
 
-В текущем окне `"Network/Interfaces"` нажмите кнопку "Save & Apply", что бы ваши настройки сохранились и применились.
+В текущем окне `Network/Interfaces` нажмите кнопку `Save & Apply`, что бы ваши настройки сохранились и применились.
 
 
-## Теперь нужно перейти на вкладку `"Network/Firewall/General Settings"` и нажать кнопку "Add" (в разделе `Zones`).
+## `Network/Firewall/General Settings`
+Теперь нужно перейти на вкладку `Network/Firewall/General Settings` и нажать кнопку "Add" (в разделе `Zones`).
 
-### В появившемся окне `"Firewall - Zone settings"` нужно заполнить поля на вкладке "General Settings":
+### `Firewall - Zone settings`
+В появившемся окне `Firewall - Zone settings` нужно заполнить поля на вкладке `General Settings`:
 
 * Значение "Name"    = "awg"
 * Значение "Input"   = "reject"
