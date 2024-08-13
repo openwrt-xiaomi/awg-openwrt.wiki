@@ -126,9 +126,10 @@ wget -O awgcfg.py https://gist.githubusercontent.com/remittor/8c3d9ff293b2ba4b13
 
 Генерируем основной конфиг AWG (значения ключей `i` и `p` поменяйте на свои):
 ```
-root@user:~/awg# python3 awgcfg.py --make -s /etc/amnezia/amneziawg/awg0.conf -i 10.9.9.1/24 -p 49666 
+root@user:~/awg# python3 awgcfg.py --make /etc/amnezia/amneziawg/awg0.conf -i 10.9.9.1/24 -p 49666 
 Make AWG server config: "/etc/amnezia/amneziawg/awg0.conf"...
 Main network iface: "ens3"
+Tunnel iface: "awg0"
 AWG server config file "/etc/amnezia/amneziawg/awg0.conf" created!
 ```
 
