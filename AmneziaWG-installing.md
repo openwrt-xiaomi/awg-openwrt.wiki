@@ -276,7 +276,7 @@ systemctl restart awg-quick@awg0.service
 
 Скопируйте файл `~/awg/my_router.conf` куда-либо (этот файл содержит настройки для OpenWRT).
 
-**Обновите ваш OpenWRT до версии 23.05.4, так как я собрал AWG-пакеты только под эту версию!**
+**Если у вас на роутере установлена версия OpenWrt ниже чем 23.05, то следует обновиться!**
 
 Скачайте необходимые IPK-пакеты по ссылке: https://github.com/Slava-Shchipunov/awg-openwrt/releases
 
