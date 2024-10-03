@@ -278,13 +278,15 @@ systemctl restart awg-quick@awg0.service
 
 **Если у вас на роутере установлена версия OpenWrt ниже чем 23.05, то следует обновиться!**
 
-Скачайте необходимые IPK-пакеты по ссылке: https://github.com/Slava-Shchipunov/awg-openwrt/releases
+Скачайте необходимые IPK-пакеты по любой из ссылок:
+1) https://github.com/lolo6oT/awg-openwrt/releases
+2) https://github.com/Slava-Shchipunov/awg-openwrt/releases
 
 Нужно скачать 3 файла под вашу платформу (архитектура процессора, который установлен в роутере):
 ```
 kmod-amneziawg.ipk
 amneziawg-tools.ipk
-luci-proto-amneziawg.ipk
+luci-proto-amneziawg.ipk (либо luci-app-amneziawg.ipk)
 ```
 
 Откройте в браузере панель управления вашим OpenWRT-роутером и залогиньтесь.
