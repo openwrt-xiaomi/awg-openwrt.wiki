@@ -293,7 +293,7 @@ luci-proto-amneziawg.ipk (либо luci-app-amneziawg.ipk)
 
 Перейдите на вкладку `System/Software` и нажмите на `"Update lists..."`. Дождитесь обновления списка пакетов.
 
-На той же вкладке `System/Software` нажмите на `"Upload Package..."` и последовательно установите все 4 ранее скаченные IPK-файла.
+На той же вкладке `System/Software` нажмите на `"Upload Package..."` и последовательно установите все 3 ранее скаченные IPK-файла.
 
 Перезагрузите роутер.
 
