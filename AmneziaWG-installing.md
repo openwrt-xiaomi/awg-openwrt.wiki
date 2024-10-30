@@ -145,13 +145,13 @@ Template client config file "_defclient.config" created!
 
 Добавляем пару клиентов в основной конфиг AWG:
 ```
-root@user:~/awg# python3 awgcfg.py -a "my_sister"
-Add new client config "my_sister"...
-New client "my_sister" added! IP-Addr: "10.9.9.2/32"
+root@user:~/awg# python3 awgcfg.py -a "my_phone"
+Add new client config "my_phone"...
+New client "my_phone" added! IP-Addr: "10.9.9.2/32"
 ==== OK =====
-root@user:~/awg# python3 awgcfg.py -a "my_mother"
-Add new client config "my_mother"...
-New client "my_mother" added! IP-Addr: "10.9.9.3/32"
+root@user:~/awg# python3 awgcfg.py -a "my_router"
+Add new client config "my_router"...
+New client "my_router" added! IP-Addr: "10.9.9.3/32"
 ==== OK =====
 ```
 
@@ -166,8 +166,8 @@ Generate QR codes...
 После этого в директории "~/awg" появятся клиентские конфиги и QR-коды:
 ```
 root@user:~/awg# find . -name '*.conf'
-./my_sister.conf
-./my_mother.conf
+./my_phone.conf
+./my_router.conf
 ```
 
 Поднимаем туннельный интерфейс AWG:
@@ -252,11 +252,11 @@ awg show
 
 # Установка AmneziaWG на Android-устройстве
 
-Скачайте с сервера файл `~/awg/my_mother.conf` и перешлите его на целевое Android-устройство.
+Скачайте с сервера файл `~/awg/my_phone.conf` и перешлите его на целевое Android-устройство.
 
-Установите на Android-устройстве приложение AmneziaWG и добавьте новый интерфейс через импорт файла `my_mother.conf`
+Установите на Android-устройстве приложение AmneziaWG и добавьте новый интерфейс через импорт файла `my_phone.conf`
 
-Примечание: за место файла `my_mother.conf` можно использовать файл `my_mother.png` (это QR-код).
+Примечание: за место файла `my_phone.conf` можно использовать файл `my_phone.png` (это QR-код).
 
 Активируйте только что добавленный интерфейс и проверьте в браузере ваш внешний IP-адрес (сервис 2ip.ru). 
 
@@ -264,12 +264,12 @@ awg show
 
 # Установка AmneziaWG на OpenWRT-устройстве
 
-На VDS-сервере создайте новый конфиг под ваш OpenWRT-роутер:
+На VDS-сервере создайте новый конфиг под ваш OpenWRT-роутер (если ранее этого не сделали):
 ```
 python3 awgcfg.py -a "my_router" -c -q
 ```
 
-И перезапустите AWG на VDS-сервере:
+И перезапустите AWG на VDS-сервере (если создали новый клиентский конфиг):
 ```
 systemctl restart awg-quick@awg0.service
 ```
