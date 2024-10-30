@@ -360,6 +360,13 @@ luci-proto-amneziawg.ipk (либо luci-app-amneziawg.ipk)
 
 В текущем окне `Network/Interfaces` нажмите кнопку `Save & Apply`, что бы ваши настройки сохранились и применились.
 
+![image](https://github.com/user-attachments/assets/80323e8a-ab7a-46cd-88e1-4696b9486ba2)
+
+После добавления нового интерфейса AWG на страничке `Status/AmneziaWG` (либо на `VPN/AmneziaWG`) появится новое соединение с именем "my_router".
+
+При правильной настройке и работающем VDS-сервере сражу же должны появиться удачные рукопожатия (Latest handshake).
+
+![image](https://github.com/user-attachments/assets/e9ccd2d8-c935-41e1-b80a-f2f9d95f7142)
 
 ## `Network/Firewall/General Settings`
 Теперь нужно перейти на вкладку `Network/Firewall/General Settings` и нажать кнопку "Add" (в разделе `Zones`).
@@ -382,6 +389,8 @@ luci-proto-amneziawg.ipk (либо luci-app-amneziawg.ipk)
 В окне `"Network/Firewall"` нажимаем кнопку "Save & Apply", что бы ваши настройки сохранились и применились.
 
 Теперь в разделе `Zones` можно наблюдать новые правила для трафика.
+
+![image](https://github.com/user-attachments/assets/6cd00072-d72d-419a-8797-9ac41dcd7d69)
 
 
 **После этого можно приступать к настройке `RuAntiBlock`**
