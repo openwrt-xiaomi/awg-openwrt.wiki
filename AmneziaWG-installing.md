@@ -368,6 +368,10 @@ luci-proto-amneziawg.ipk (либо luci-app-amneziawg.ipk)
 
 ![image](https://github.com/user-attachments/assets/b543f2c2-7d6f-449f-ab87-85461d250fab)
 
+Для проверки работоспособности можно в терминале ввести команду `ping -I AWG facebook.com`
+
+![image](https://github.com/user-attachments/assets/7e8b48cc-1a3c-4d21-b0bf-b72b322c5795)
+
 ## `Network/Firewall/General Settings`
 Теперь нужно перейти на вкладку `Network/Firewall/General Settings` и нажать кнопку "Add" (в разделе `Zones`).
 
