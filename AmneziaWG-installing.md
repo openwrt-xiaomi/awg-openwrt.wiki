@@ -315,7 +315,7 @@ luci-proto-amneziawg.ipk (либо luci-app-amneziawg.ipk)
 * Значение "IP-Addresses" возьмите из файла `my_router.conf` (параметр "Interfaces/Address") вместе с маской.
 * Значение "No Host Routes" = `not active` **(это заставит абсолютно весь трафик идти через туннель AWG)**
 
-**Примечание:** Если вы планируете использовать частичное перенаправление трафика (например при помощи `RuAntiBlock`), то значение параметра `No Host Routes` должно быть `enabled` (это заставит AWG не создавать маршруты для перенаправления трафика).
+**Примечание:** Если вы планируете использовать частичное перенаправление трафика (например при помощи `RuAntiBlock`, либо [podkop](https://podkop.net/docs/install/)), то значение параметра `No Host Routes` должно быть `enabled` (это заставит AWG не создавать маршруты для перенаправления трафика).
 
 ### `Interfaces/AWG/Advanced Settings`
 Переходим на вкладку `Advanced Settings`.
