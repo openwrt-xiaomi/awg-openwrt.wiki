@@ -397,5 +397,5 @@ luci-proto-amneziawg.ipk (либо luci-app-amneziawg.ipk)
 ![image](https://github.com/user-attachments/assets/6cd00072-d72d-419a-8797-9ac41dcd7d69)
 
 
-**После этого можно приступать к настройке `RuAntiBlock`**
+**После этого можно приступать к настройке `RuAntiBlock`, либо к настройке [podkop](https://podkop.net/docs/install/)'а.**
 
